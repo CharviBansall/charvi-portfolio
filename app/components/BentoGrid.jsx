@@ -190,10 +190,18 @@ function QuoteContent() {
   )
 }
 
-function CourseworkContent({ courses, hoveredCourse, onHoverCourse }) {
+function CourseworkContent({ courses, hoveredCourse, onHoverCourse, centered }) {
   const list = courses ?? COURSES
 
   if (!list.length) return null
+
+  if (centered) {
+    return (
+      <span className="font-display text-2xl font-bold tracking-tight text-neutral-900 sm:text-3xl lg:text-4xl">
+        {list[0]}
+      </span>
+    )
+  }
 
   return (
     <>
@@ -300,6 +308,7 @@ function CardContent({ card, project, hoveredCourse, onHoverCourse }) {
           courses={card.courses}
           hoveredCourse={hoveredCourse}
           onHoverCourse={onHoverCourse}
+          centered={card.centered}
         />
       )
     case 'education':
@@ -351,8 +360,8 @@ function BentoCard({
         : null
 
   const caseStudyHref =
-    card.clickable && project?.caseStudyId
-      ? `/projects/${project.caseStudyId}`
+    card.clickable && (project?.caseStudyId || card.caseStudyId)
+      ? `/projects/${project?.caseStudyId ?? card.caseStudyId}`
       : null
 
   const className = `${shell} ${projectStyles}`.trim()
@@ -395,7 +404,7 @@ function BentoCard({
             project?.cardCover
               ? 'pointer-events-none absolute inset-0'
               : `relative flex min-h-0 flex-1 flex-col ${
-                  card.type === 'clock'
+                  card.type === 'clock' || card.centered
                     ? 'items-center justify-center'
                     : 'justify-between'
                 } ${card.type === 'photo' ? 'pointer-events-none' : ''}`
@@ -419,7 +428,7 @@ function BentoCard({
         href={caseStudyHref}
         className={className}
         style={hasBgStyle ? coverBgStyle : undefined}
-        aria-label={`Read more about ${project.title}`}
+        aria-label={`Read more about ${project?.title ?? card.courses?.[0] ?? card.id}`}
       >
         {children}
       </Link>

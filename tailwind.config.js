@@ -65,6 +65,12 @@ module.exports = {
           accent: '#3b82f6',
           'accent-deep': '#2563eb',
         },
+        streakit: {
+          espresso: '#2c1810',
+          coffee: '#4a2c1a',
+          accent: '#ea580c',
+          cream: '#faf7f2',
+        },
       },
     },
   },

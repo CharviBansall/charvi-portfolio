@@ -130,91 +130,222 @@ export const PROJECT_PAGES = {
     ],
   },
   streakit: {
-    heroImage: '/images/streakit/apple-store-pitch.png',
-    heroImageAlt: 'Streakit storyboard pitch at Apple Store — problem, solution, outcome',
-    heroImageCaption: 'Spring 2024',
-    sections: [
+    heroTitle: 'StreakIT',
+    heroSubtitle: 'Reimagining paper loyalty cards for Apple Wallet',
+    heroImage: '/images/streakit/triple-rock-pass.png',
+    heroImageAlt: 'StreakIT loyalty pass on iPhone — Triple Rock Brewery punch card in Apple Wallet',
+    heroImageCaption: 'Spring Break 2025',
+    heroImages: [
       {
-        id: 'overview',
-        title: 'Overview',
-        paragraphs: [
-          'Streakit is a product design exploration: how might local coffee shops and lunch spots get Snackpass-style loyalty without the cost and complexity of a full ordering platform?',
-          'I focused on the full loop — user research with owners, concept storyboarding, Wallet pass design, and validating whether anyone would actually use it at the register.',
-        ],
+        src: '/images/streakit/triple-rock-pass.png',
+        alt: 'Triple Rock Brewery loyalty pass with QR code and stamp progress',
+        caption: 'Live prototype',
       },
       {
+        src: '/images/streakit/urbana-pass-detail.png',
+        alt: 'Urbana Cafe and Gallery loyalty pass showing 7 points',
+        caption: 'Pass detail',
+      },
+      {
+        src: '/images/streakit/wallet-coffee-card.png',
+        alt: 'Coffee loyalty card in Apple Wallet with stamp progress',
+        caption: 'Stamp card',
+      },
+      {
+        src: '/images/streakit/wallet-stack.png',
+        alt: 'StreakIT pass stacked in Apple Wallet',
+        caption: 'In Wallet',
+      },
+    ],
+    designShowcase: {
+      eyebrow: 'The Designs',
+      title: 'Wallet-native passes — from stamp assets to working prototypes.',
+      images: [
+        {
+          src: '/images/streakit/triple-rock-pass.png',
+          alt: 'Triple Rock Brewery loyalty pass on iPhone with QR code',
+          caption: 'Working prototype — QR onboarding & live stamps',
+        },
+        {
+          src: '/images/streakit/urbana-pass-detail.png',
+          alt: 'Urbana Cafe and Gallery pass in Apple Wallet',
+          caption: 'Pass detail — points & last updated',
+        },
+        {
+          src: '/images/streakit/wallet-stack.png',
+          alt: 'Apple Wallet stack with StreakIT pass',
+          caption: 'Lives alongside payment cards',
+        },
+        {
+          src: '/images/streakit/wallet-coffee-card.png',
+          alt: 'Coffee loyalty card with punch stamps in Wallet',
+          caption: 'Punch-card metaphor in digital form',
+        },
+        {
+          src: '/images/streakit/wallet-grid.png',
+          alt: 'Multiple StreakIT loyalty cards in Apple Wallet',
+          caption: 'Multi-shop wallet stack',
+        },
+        {
+          src: '/images/streakit/pass-stamp-grid.png',
+          alt: 'Custom stamp grid assets for Wallet passes',
+          caption: 'PassKit stamp assets',
+        },
+      ],
+    },
+    meta: {
+      role: 'Product Engineer',
+      timeline: 'Spring Break 2025 · 3 weeks',
+      focus: 'Apple Wallet PassKit, JavaScript, Customer Discovery, Figma',
+    },
+    overview: {
+      question: 'Why are small businesses still using paper punch cards?',
+      paragraphs: [
+        'Paper loyalty cards are cheap to print, but they’re easy to lose, impossible to track, and offer businesses no visibility into customer retention.',
+        'StreakIT explored whether loyalty programs could live natively inside Apple Wallet, allowing customers to collect rewards without downloading another app.',
+      ],
+    },
+    sections: [
+      {
         id: 'problem',
-        title: 'Problem & users',
+        eyebrow: 'The Problem',
+        title: 'Every café in San Francisco had a paper punch card.',
         paragraphs: [
-          'Two users, one broken system. Shop owners rely on paper punch cards but get no retention data and no way to spot regulars. Customers lose cards, forget them, or stop caring after the first few stamps.',
-          'Snackpass works on campus because it owns ordering end-to-end. Most neighborhood SMBs just need repeat visits — not a marketplace, not a POS overhaul.',
+          'While walking through cafés in San Francisco, I noticed nearly every coffee shop had some variation of a paper punch card.',
+        ],
+        lists: [
+          {
+            label: 'Businesses had no way to',
+            items: [
+              'Know who their repeat customers were',
+              'Measure loyalty program performance',
+              'Communicate with customers after they left',
+            ],
+          },
+          {
+            label: 'Customers frequently',
+            items: [
+              'Lost their cards',
+              'Forgot to bring them',
+              'Didn’t know how many punches they had left',
+            ],
+          },
         ],
         images: [
           {
+            src: '/images/streakit/paper-cards-fan.png',
+            alt: 'Person holding a fan of paper loyalty punch cards from multiple cafés',
+            caption: 'The stack everyone carries — easy to lose, hard to track',
+          },
+          {
+            src: '/images/streakit/punch-card-grass.png',
+            alt: 'Numbered paper punch card with tiered rewards held in a park',
+          },
+          {
+            src: '/images/streakit/sees-candies-card.png',
+            alt: "See's Candies Happy Habit Rewards 2024 paper loyalty card",
+          },
+          {
             src: '/images/streakit/cafe-loyalty-card.png',
             alt: 'Barista holding a coffee loyalty punch card behind the counter',
-            caption: 'Research anchor — the paper punch card every shop already uses',
-            layout: 'full',
           },
         ],
       },
       {
         id: 'research',
-        title: 'Research & discovery',
+        eyebrow: 'Research',
+        title: '40+ conversations over coffee — and across language barriers.',
+        stat: '40+ customer and business interviews',
         paragraphs: [
-          'In-person interviews with small business owners around campus — understanding daily workflow at the register, what they’d pay for, and whether digital loyalty could replace the hole punch without slowing service.',
-          'Early insight: owners don’t need another dashboard on day one. They need customers to come back. Customers don’t want another app — they want something they won’t lose.',
-          'Deeper discovery surfaced harder constraints: many owners were first-generation immigrants with limited English, and in-person pitches that worked on paper didn’t land the same way across language and trust barriers.',
+          'Over three weeks, I visited cafés, restaurants, and small businesses, asking owners and customers about current loyalty programs, retention challenges, existing digital solutions, and willingness to adopt a new system.',
+          'Some conversations happened across language barriers and required Google Translate. Most happened over coffee.',
         ],
-      },
-      {
-        id: 'concept',
-        title: 'Concept & storyboard',
-        paragraphs: [
-          'I framed the product as a three-act story for a Today at Apple pitch: a shop with no regulars → a Wallet-based loyalty system that tracks visits and rewards the 8th coffee → regulars who actually return.',
-          'The comic storyboard (Str(Eat)K It) kept the concept legible to non-technical owners: problem, intervention, outcome — before any UI polish.',
+        topics: [
+          'Current loyalty programs',
+          'Retention challenges',
+          'Existing digital solutions',
+          'Willingness to adopt a new system',
+        ],
+        insights: {
+          label: 'Key insight',
+          items: [
+            'The problem wasn’t creating a digital punch card — it was convincing businesses to change existing workflows.',
+            'While customers liked the idea of Apple Wallet loyalty cards, adoption required store owners to learn a new system, train employees, and change checkout behavior.',
+            'The switching cost was higher than expected.',
+          ],
+        },
+        images: [
+          {
+            src: '/images/streakit/wallet-coffee-list.png',
+            alt: 'Apple Wallet showing existing coffee shop loyalty cards from Starstruck, Café Grumpy, GRIND, and others',
+            caption: 'What already exists — fragmented digital loyalty, one app per shop',
+          },
         ],
       },
       {
         id: 'solution',
-        title: 'Design solution',
+        eyebrow: 'Solution',
+        title: 'A Wallet-native loyalty flow — no app download required.',
+        steps: [
+          {
+            title: 'Digitize existing punch cards',
+            body: 'Businesses submit their logo, reward details, and number of punches. A digital Apple Wallet pass is automatically generated.',
+          },
+          {
+            title: 'Generate a store QR code',
+            body: 'Customers scan a QR code displayed at checkout. The loyalty card is added directly to Apple Wallet — no app download required.',
+          },
+          {
+            title: 'Track progress digitally',
+            body: 'Each purchase updates the customer’s Wallet pass, replacing paper punches with a digital experience.',
+          },
+        ],
+        flow: {
+          label: 'Prototype flow',
+          items: [
+            'Customer enters store',
+            'Scans business QR code',
+            'Loyalty card is added to Apple Wallet',
+            'Purchase is made',
+            'Wallet card updates with new punch count',
+          ],
+        },
+      },
+      {
+        id: 'build',
+        eyebrow: 'Building the Demo',
+        title: 'From PassKit files to a working punch card in Wallet.',
         paragraphs: [
-          'Wallet-native loyalty passes — scan a QR, add the card, collect stamps on each visit. Visual language mirrors the paper punch card so the mental model is instant.',
-          'One pass per shop, stacked in Apple Wallet alongside cards people already carry. Progress is visible at a glance; the reward (free on the 8th) stays familiar.',
+          'To test feasibility, I built custom Apple Wallet passes (.pkpass), dynamic loyalty card designs, a QR-code onboarding flow, and a Wallet-based punch card experience.',
+          'One challenge was learning how Apple Wallet passes are structured and customizing pass assets to mimic traditional punch card layouts.',
         ],
         images: [
           {
-            src: '/images/streakit/wallet-coffee-card.png',
-            alt: 'Coffee loyalty card in Apple Wallet with stamp progress',
-            layout: 'half',
+            src: '/images/streakit/apple-store-pitch.png',
+            alt: 'StreakIT storyboard pitch at Apple Store — problem, solution, outcome',
+            caption: 'Concept storyboard — pitching the problem before building',
           },
-          {
-            src: '/images/streakit/wallet-grid.png',
-            alt: 'Multiple Streakit loyalty cards stacked in Apple Wallet',
-            layout: 'half',
-            caption: 'High-fidelity pass concepts — single-shop stamp card and multi-merchant wallet stack',
-          },
-        ],
-      },
-      {
-        id: 'decisions',
-        title: 'Key design decisions',
-        paragraphs: [
-          'No app download — Wallet + QR removes the biggest adoption barrier for both sides. If it’s not in their pocket already, it won’t get used.',
-          'Punch-card metaphor, not points economy — eight stamps and a free coffee matches what shops already run. No retraining staff or customers.',
-          'Owner value before analytics — track visits and reward regulars first; retention dashboards can come once the habit loop works.',
-          'Pilot-first GTM — city-based rollout with a simple SMB subscription, shaped by what owners said they’d actually consider paying for.',
         ],
       },
       {
         id: 'outcome',
-        title: 'What I learned',
+        eyebrow: 'What I Learned',
+        title: 'Fall in love with the problem, not the solution.',
         paragraphs: [
-          'The concept came together on storyboard and in Wallet — Apple Store pitch, Figma passes, a clear story from paper card to digital loyalty.',
-          'Talking to owners changed the picture. Most weren’t interested in a monthly subscription on top of everything else they already run the shop on.',
-          'Language mattered too. A lot of the owners I met were native to other countries and more comfortable in their first language — explaining Wallet, QR, and a new tool in English-only conversations didn’t always land.',
-          'Streakit stayed at the exploration stage: research, concept, and prototypes. The takeaway for me was designing for how people actually buy and adopt, not just how the product looks in Wallet.',
+          'The biggest lesson wasn’t technical. A product can solve a real problem and still fail because adoption costs outweigh the value created.',
+          'StreakIT helped me develop a stronger appreciation for customer discovery and taught me that validating a market is often more important than building the solution itself.',
         ],
+        outcomes: {
+          label: 'What I took away',
+          items: [
+            '40+ customer discovery conversations',
+            'First-hand experience selling to small businesses',
+            'A deeper understanding of retention products',
+            'Practical experience with Apple Wallet infrastructure',
+          ],
+        },
+        principle:
+          'Fall in love with the problem, not the solution.',
       },
     ],
   },
@@ -382,6 +513,35 @@ export const PROJECT_PAGES = {
             body: "A nap reduces sleep debt and restores alertness, but it doesn't erase that debt completely — real recovery takes consistent, quality sleep over time. Sleep is also shaped by more than duration: temperature, light, noise, stress, and caffeine all affect how restorative it actually is. Dozy points users in the right direction, but it works best alongside healthy habits and a calm sleep environment — one piece of the bigger picture, not a replacement for consistent rest.",
           },
         ],
+      },
+    ],
+  },
+  gdt: {
+    title: 'Fusion 360 GD&T',
+    subtitle:
+      'A compilation of my drawings created while learning Fusion 360 and drafting.',
+    school: 'School: University of Massachusetts Amherst, 2028',
+    skills: 'Fusion 360, 2D Drawings, GD&T, BOM',
+    description:
+      'This is a collection of the drawings I created for parts I modelled in Fusion 360 and drafting coursework.',
+    featuredImage: {
+      src: '/images/gdt/mounting-bracket-v2.png',
+      alt: 'Mounting bracket technical drawing — front, top, and isometric views with GD&T callouts',
+      width: 2400,
+      height: 1552,
+    },
+    gallery: [
+      {
+        src: '/images/gdt/mounting-bracket-v2.png',
+        alt: 'Mounting bracket drawing v2 — orthographic and isometric views',
+        width: 2400,
+        height: 1552,
+      },
+      {
+        src: '/images/gdt/phone-holder-drawing1.png',
+        alt: 'Phone holder drawing — orthographic and isometric views with GD&T callouts',
+        width: 2400,
+        height: 1552,
       },
     ],
   },
