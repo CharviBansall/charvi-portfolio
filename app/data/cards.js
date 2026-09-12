@@ -4,7 +4,7 @@ import {
   ENTER_PRESETS,
 } from './card-visuals'
 
-/** @typedef {'hero' | 'project' | 'clock' | 'quote' | 'coursework' | 'education' | 'connect' | 'empty' | 'photo'} CardType */
+/** @typedef {'hero' | 'project' | 'clock' | 'quote' | 'coursework' | 'education' | 'connect' | 'empty' | 'photo' | 'previously'} CardType */
 
 /**
  * @typedef {Object} CardImage
@@ -170,6 +170,30 @@ export const SOCIALS = [
   { label: 'LinkedIn', href: 'https://linkedin.com', icon: 'in' },
   { label: 'Twitter', href: 'https://twitter.com', icon: 'X' },
   { label: 'Email', href: 'mailto:cbansal@umass.edu', icon: '@' },
+]
+
+export const PREVIOUSLY_AT = [
+  {
+    id: 'epc',
+    name: 'Edgewell Personal Care',
+    src: '/images/logos/edgewell.png',
+    width: 418,
+    height: 152,
+  },
+  {
+    id: 'nsf',
+    name: 'National Science Foundation',
+    src: '/images/logos/nsf.png',
+    width: 512,
+    height: 512,
+  },
+  {
+    id: 'umass-chan',
+    name: 'UMass Chan Medical School',
+    src: '/images/logos/umass-chan.png',
+    width: 1280,
+    height: 260,
+  },
 ]
 
 export const NAV_ITEMS = [

@@ -10,6 +10,7 @@ import {
   COURSES,
   SOCIALS,
   HERO_ROLES,
+  PREVIOUSLY_AT,
   cardShellClasses,
   getCardVisuals,
   projectHref,
@@ -266,6 +267,28 @@ function EducationContent() {
   )
 }
 
+function PreviouslyStrip() {
+  return (
+    <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 px-1 sm:mt-8">
+      <span className="text-[10px] font-medium uppercase tracking-widest text-neutral-400">
+        Previously at
+      </span>
+      <div className="flex items-center gap-4 sm:gap-6">
+        {PREVIOUSLY_AT.map((org) => (
+          <Image
+            key={org.id}
+            src={org.src}
+            alt={org.name}
+            width={org.width}
+            height={org.height}
+            className="h-5 w-auto object-contain sm:h-6"
+          />
+        ))}
+      </div>
+    </div>
+  )
+}
+
 function ConnectContent() {
   return (
     <>
@@ -507,6 +530,8 @@ export default function BentoGrid({ workRef, contactRef }) {
           )
         })}
       </div>
+
+      <PreviouslyStrip />
 
       {modalProject && (
         <ProjectDetailModal
