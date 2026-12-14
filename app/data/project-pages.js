@@ -12,7 +12,7 @@ import { POSTURE_PATCH_FIRMWARE } from './posture-patch-firmware'
 
 /** @typedef {{ columns: string[], rows: string[][] }} ProjectPageTable */
 
-/** @typedef {{ id?: string, title: string, paragraphs?: string[], bullets?: string[], table?: ProjectPageTable, images?: ProjectPageImage[], model?: { src: string, alt?: string, caption?: string, orbit?: string }, code?: ProjectPageCode, links?: ProjectPageLink[] }} ProjectPageSection */
+/** @typedef {{ id?: string, title: string, paragraphs?: string[], bullets?: string[], table?: ProjectPageTable, images?: ProjectPageImage[], model?: { src: string, alt?: string, caption?: string, orbit?: string, height?: string }, code?: ProjectPageCode, links?: ProjectPageLink[] }} ProjectPageSection */
 
 /**
  * @typedef {Object} ProjectPage
@@ -175,17 +175,12 @@ export const PROJECT_PAGES = {
         ],
         model: {
           src: '/models/posture-patch-assembly.glb',
-          alt: 'Interactive exploded 3D view: bottom shell, PCB, and snap-fit lid',
-          caption: 'Exploded view: shell, board, and snap-fit lid. Drag to rotate.',
-          orbit: '35deg 65deg auto',
+          alt: 'Interactive exploded 3D view: adhesive pad, bottom shell, battery and LRA motor, PCB, and snap-fit lid',
+          caption: 'Exploded view, bottom to top: adhesive pad, shell, battery and LRA motor, board, snap-fit lid. Drag to rotate.',
+          orbit: '35deg 68deg auto',
+          height: 'min(80vh, 680px)',
         },
         images: [
-          {
-            src: '/images/posture-patch/enclosure-drawing.png',
-            alt: 'Mechanical drawing of the Posture Patch enclosure with views, section, exploded view, and key components',
-            caption: 'Enclosure drawing with section and exploded view',
-            layout: 'full',
-          },
           {
             src: '/images/posture-patch/snapfit-sections.png',
             alt: 'Cross-sections of the snap-fit beads and tongue',

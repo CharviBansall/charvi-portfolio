@@ -267,6 +267,7 @@ export default function ProjectCaseStudy({ project, page }) {
                   alt={section.model.alt}
                   caption={section.model.caption}
                   orbit={section.model.orbit}
+                  height={section.model.height}
                   className="mt-6"
                 />
               ) : null}
