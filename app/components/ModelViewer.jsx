@@ -29,9 +29,9 @@ export default function ModelViewer({ src, alt, caption, orbit = '15deg 35deg au
 
   return (
     <figure className={className}>
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-b from-[#2b2d31] to-[#17181b]" style={{ height: height }}>
+      <div className="relative overflow-hidden rounded-3xl border border-neutral-200/80 bg-gradient-to-b from-[#f4eedf] to-[#e7dec9]" style={{ height: height }}>
         {!loaded ? (
-          <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-neutral-400">
+          <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-neutral-500">
             Loading 3D model…
           </span>
         ) : null}
