@@ -174,10 +174,10 @@ export const PROJECT_PAGES = {
           'The lid snaps on with four beads that interfere by 0.15 mm and a tongue that seats over the board, printed in PETG with no supports.',
         ],
         model: {
-          src: '/models/posture-patch-enclosure.glb',
-          alt: 'Interactive 3D model of the Rev B3b snap-fit enclosure, lid lifted above the shell',
-          caption: 'Rev B3b snap-fit enclosure, lid lifted. Drag to rotate.',
-          orbit: '35deg 62deg auto',
+          src: '/models/posture-patch-assembly.glb',
+          alt: 'Interactive exploded 3D view: bottom shell, PCB, and snap-fit lid',
+          caption: 'Exploded view: shell, board, and snap-fit lid. Drag to rotate.',
+          orbit: '35deg 65deg auto',
         },
         images: [
           {
