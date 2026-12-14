@@ -98,7 +98,7 @@ export default function ModelViewer({
 
     el.cameraTarget = next ? 'auto 0.018m auto' : 'auto auto auto'
     const o = el.getCameraOrbit()
-    el.cameraOrbit = `${o.theta}rad ${o.phi}rad ${next ? '165%' : '105%'}`
+    el.cameraOrbit = `${o.theta}rad ${o.phi}rad ${next ? '190%' : '105%'}`
   }, [explodable])
 
   const onPointerDown = (ev) => {
@@ -118,7 +118,7 @@ export default function ModelViewer({
   return (
     <figure className={className}>
       <div
-        className="relative overflow-hidden rounded-3xl border border-neutral-200/80 bg-gradient-to-b from-[#f4eedf] to-[#e7dec9]"
+        className="relative overflow-hidden rounded-3xl"
         style={{ height: height }}
         onPointerDown={explodable ? onPointerDown : undefined}
         onPointerUp={explodable ? onPointerUp : undefined}
@@ -141,7 +141,8 @@ export default function ModelViewer({
             interaction-prompt="auto"
             camera-orbit={orbit}
             {...(explodable ? { 'max-camera-orbit': 'auto auto 400%' } : {})}
-            shadow-intensity="0.6"
+            shadow-intensity="1"
+            shadow-softness="0.9"
             exposure="1.05"
             environment-image="neutral"
             style={{ position: 'relative', width: '100%', height: height, background: 'transparent' }}

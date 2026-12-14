@@ -91,12 +91,13 @@ function HeroContent() {
 
 function ProjectContent({ project }) {
   if (project.cardCover) {
-    if (!project.openLink) return null
+    const coverLabel = project.openLink ? 'Visit' : project.cardCoverLabel
+    if (!coverLabel) return null
 
     return (
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-center pb-4 sm:pb-5">
         <span className="rounded-full bg-white/95 px-4 py-1.5 text-xs font-semibold tracking-wide text-neutral-900 shadow-sm backdrop-blur-sm transition-transform duration-200 group-hover:scale-105">
-          Visit
+          {coverLabel}
         </span>
       </div>
     )
@@ -421,7 +422,7 @@ function BentoCard({
       <CardMedia image={image} logo={logo} />
       {(!project?.cardCover && card.type !== 'photo') ||
       (card.type === 'photo' && card.title) ||
-      (project?.cardCover && project?.openLink) ? (
+      (project?.cardCover && (project?.openLink || project?.cardCoverLabel)) ? (
         <div
           className={`z-10 ${
             project?.cardCover

@@ -91,6 +91,17 @@ export const PROJECTS = {
     bg: 'bg-[#fff8f0]',
     textColor: 'text-neutral-900',
     caseStudyId: 'posture-patch',
+    cardCover: true,
+    cardCoverBg: '#dfe7f1',
+    cardCoverLabel: 'Posture Patch',
+    transitions: { hover: 'scale' },
+    image: {
+      src: '/images/posture-patch/card-cover.jpg',
+      alt: 'Exploded render of the Posture Patch: lid, circuit board, battery and shell',
+      position: 'cover',
+      fillCard: true,
+      className: 'object-cover object-center',
+    },
     discipline: 'Electrical & mechanical engineering',
     description:
       'A wearable that detects slouching with an IMU and buzzes you to sit up. v1 on dev boards, v2 on a custom 6-layer Bluetooth LE PCB in a snap-fit enclosure.',
