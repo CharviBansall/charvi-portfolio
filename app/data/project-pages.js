@@ -8,7 +8,9 @@ import { POSTURE_PATCH_FIRMWARE } from './posture-patch-firmware'
 
 /** @typedef {{ filename?: string, language?: string, content: string }} ProjectPageCode */
 
-/** @typedef {{ id?: string, title: string, paragraphs: string[], images?: ProjectPageImage[], code?: ProjectPageCode }} ProjectPageSection */
+/** @typedef {{ href: string, label: string }} ProjectPageLink */
+
+/** @typedef {{ id?: string, title: string, paragraphs: string[], images?: ProjectPageImage[], code?: ProjectPageCode, links?: ProjectPageLink[] }} ProjectPageSection */
 
 /**
  * @typedef {Object} ProjectPage
@@ -62,6 +64,27 @@ export const PROJECT_PAGES = {
             alt: 'Breadboard prototype with MPU6050 and vibration motor wired to microcontroller',
             caption: 'Early breadboard bring-up — MPU6050, motor, and microcontroller',
             layout: 'full',
+          },
+        ],
+      },
+      {
+        id: 'schematic',
+        title: 'Custom PCB schematic',
+        paragraphs: [
+          'The next revision moves off the breadboard onto a custom board designed in KiCad: an Ezurio BL54L10 (nRF54L10) Bluetooth LE module, a Bosch BMI270 IMU, a MAX77654 PMIC that charges a 150 mAh LiPo over USB-C, and a DRV2605L haptic driver for the vibration motor.',
+        ],
+        images: [
+          {
+            src: '/images/posture-patch/schematic.png',
+            alt: 'KiCad schematic of the Posture Patch PCB with BL54L10 module, BMI270 IMU, MAX77654 PMIC, USB-C, and DRV2605L haptic driver',
+            caption: 'Full schematic — BLE module, IMU, power management, USB-C charging, and haptics',
+            layout: 'full',
+          },
+        ],
+        links: [
+          {
+            href: '/images/posture-patch/PosturePatch_schematic.pdf',
+            label: 'Open full schematic (PDF)',
           },
         ],
       },

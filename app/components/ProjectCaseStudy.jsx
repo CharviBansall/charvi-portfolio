@@ -96,6 +96,27 @@ function CodeBlock({ code }) {
   )
 }
 
+function SectionLinks({ links }) {
+  if (!links?.length) return null
+
+  return (
+    <div className="mt-4 flex flex-wrap gap-3">
+      {links.map((link) => (
+        <a
+          key={link.href}
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded-full border border-neutral-300 bg-white px-4 py-2 text-sm font-medium text-neutral-800 transition-colors hover:border-neutral-400 hover:bg-neutral-50"
+        >
+          {link.label}
+          <span aria-hidden>↗</span>
+        </a>
+      ))}
+    </div>
+  )
+}
+
 export default function ProjectCaseStudy({ project, page }) {
   const gallery = page.gallery?.filter(Boolean) ?? []
 
@@ -170,6 +191,7 @@ export default function ProjectCaseStudy({ project, page }) {
                 ))}
               </div>
               <ImageGrid images={section.images} />
+              <SectionLinks links={section.links} />
               <CodeBlock code={section.code} />
             </section>
           ))}
