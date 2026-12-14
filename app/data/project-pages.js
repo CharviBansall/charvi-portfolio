@@ -12,7 +12,7 @@ import { POSTURE_PATCH_FIRMWARE } from './posture-patch-firmware'
 
 /** @typedef {{ columns: string[], rows: string[][] }} ProjectPageTable */
 
-/** @typedef {{ id?: string, title: string, paragraphs?: string[], bullets?: string[], table?: ProjectPageTable, images?: ProjectPageImage[], model?: { src: string, alt?: string, caption?: string, orbit?: string, height?: string }, code?: ProjectPageCode, links?: ProjectPageLink[] }} ProjectPageSection */
+/** @typedef {{ id?: string, title: string, paragraphs?: string[], bullets?: string[], table?: ProjectPageTable, images?: ProjectPageImage[], model?: { src: string, alt?: string, caption?: string, orbit?: string, height?: string, explodable?: boolean }, code?: ProjectPageCode, links?: ProjectPageLink[] }} ProjectPageSection */
 
 /**
  * @typedef {Object} ProjectPage
@@ -175,9 +175,10 @@ export const PROJECT_PAGES = {
         ],
         model: {
           src: '/models/posture-patch-assembly.glb',
-          alt: 'Interactive exploded 3D view: adhesive pad, bottom shell, battery and LRA motor, PCB, and snap-fit lid',
-          caption: 'Exploded view, bottom to top: adhesive pad, shell, battery and LRA motor, board, snap-fit lid. Drag to rotate.',
-          orbit: '35deg 68deg auto',
+          alt: 'Interactive 3D model of the assembled enclosure that opens into an exploded view: snap-fit lid, PCB, battery and LRA motor, bottom shell, and adhesive pad',
+          caption: 'Click to explore. The enclosure opens to show the snap-fit lid, the board, the battery and LRA motor, the shell and the adhesive pad. Click again to close it. Drag to rotate.',
+          orbit: '35deg 68deg 105%',
+          explodable: true,
           height: 'min(80vh, 680px)',
         },
         images: [

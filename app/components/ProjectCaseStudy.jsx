@@ -268,6 +268,7 @@ export default function ProjectCaseStudy({ project, page }) {
                   caption={section.model.caption}
                   orbit={section.model.orbit}
                   height={section.model.height}
+                  explodable={Boolean(section.model.explodable)}
                   className="mt-6"
                 />
               ) : null}
