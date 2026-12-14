@@ -2,12 +2,15 @@
 
 import { useEffect, useState } from 'react'
 
+const HEIGHT = 'min(70vh, 560px)'
+
 /**
  * Rotatable 3D model (glTF/GLB) using Google's <model-viewer> web component.
- * Shows the poster image until the model has loaded.
+ * Shows a plain loading box at the same height until the model has loaded.
  */
-export default function ModelViewer({ src, poster, alt, caption, orbit = '20deg 60deg auto', className = 'mt-10' }) {
+export default function ModelViewer({ src, alt, caption, orbit = '15deg 35deg auto', className = 'mt-10' }) {
   const [ready, setReady] = useState(false)
+  const [loaded, setLoaded] = useState(false)
 
   useEffect(() => {
     let active = true
@@ -19,13 +22,25 @@ export default function ModelViewer({ src, poster, alt, caption, orbit = '20deg 
     }
   }, [])
 
+  const attachViewer = (el) => {
+    if (!el || el.__loadListener) return
+    el.__loadListener = true
+    if (el.loaded) setLoaded(true)
+    el.addEventListener('load', () => setLoaded(true))
+  }
+
   return (
     <figure className={className}>
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-b from-[#e9e7f3] to-[#c9c6da]">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-b from-[#2b2d31] to-[#17181b]" style={{ height: HEIGHT }}>
+        {!loaded ? (
+          <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-neutral-400">
+            Loading 3D model…
+          </span>
+        ) : null}
         {ready ? (
           <model-viewer
+            ref={attachViewer}
             src={src}
-            poster={poster}
             alt={alt}
             camera-controls=""
             touch-action="pan-y"
@@ -37,19 +52,9 @@ export default function ModelViewer({ src, poster, alt, caption, orbit = '20deg 
             shadow-intensity="0.6"
             exposure="1.05"
             environment-image="neutral"
-            style={{ width: '100%', height: 'min(70vh, 560px)', background: 'transparent' }}
+            style={{ position: 'relative', width: '100%', height: HEIGHT, background: 'transparent' }}
           />
-        ) : !poster ? (
-          <div style={{ height: 'min(70vh, 560px)' }} />
-        ) : (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={poster}
-            alt={alt}
-            className="mx-auto block w-full object-contain"
-            style={{ height: 'min(70vh, 560px)' }}
-          />
-        )}
+        ) : null}
         <span className="pointer-events-none absolute bottom-3 right-4 rounded-full bg-white/80 px-3 py-1 text-xs font-medium text-neutral-600 backdrop-blur">
           Drag to rotate · scroll to zoom
         </span>

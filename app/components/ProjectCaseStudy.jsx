@@ -219,7 +219,6 @@ export default function ProjectCaseStudy({ project, page }) {
         {page.heroModel ? (
           <ModelViewer
             src={page.heroModel.src}
-            poster={page.heroModel.poster}
             alt={page.heroModel.alt ?? project.title}
             caption={page.heroModel.caption}
           />
@@ -265,7 +264,6 @@ export default function ProjectCaseStudy({ project, page }) {
               {section.model ? (
                 <ModelViewer
                   src={section.model.src}
-                  poster={section.model.poster}
                   alt={section.model.alt}
                   caption={section.model.caption}
                   orbit={section.model.orbit}

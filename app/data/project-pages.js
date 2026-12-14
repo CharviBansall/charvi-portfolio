@@ -12,14 +12,14 @@ import { POSTURE_PATCH_FIRMWARE } from './posture-patch-firmware'
 
 /** @typedef {{ columns: string[], rows: string[][] }} ProjectPageTable */
 
-/** @typedef {{ id?: string, title: string, paragraphs?: string[], bullets?: string[], table?: ProjectPageTable, images?: ProjectPageImage[], model?: { src: string, poster: string, alt?: string, caption?: string, orbit?: string }, code?: ProjectPageCode, links?: ProjectPageLink[] }} ProjectPageSection */
+/** @typedef {{ id?: string, title: string, paragraphs?: string[], bullets?: string[], table?: ProjectPageTable, images?: ProjectPageImage[], model?: { src: string, alt?: string, caption?: string, orbit?: string }, code?: ProjectPageCode, links?: ProjectPageLink[] }} ProjectPageSection */
 
 /**
  * @typedef {Object} ProjectPage
  * @property {string} [heroImage] - Full-width image at top of modal
  * @property {string} [heroImageAlt]
  * @property {string} [heroImageCaption]
- * @property {{ src: string, poster: string, alt?: string, caption?: string }} [heroModel] - Rotatable GLB shown instead of heroImage
+ * @property {{ src: string, alt?: string, caption?: string }} [heroModel] - Rotatable GLB shown instead of heroImage
  * @property {ProjectPageSection[]} sections
  * @property {ProjectPageImage[]} [gallery] - Optional image grid at the end
  */
@@ -29,7 +29,6 @@ export const PROJECT_PAGES = {
   'posture-patch': {
     heroModel: {
       src: '/models/posture-patch-pcb.glb',
-      poster: '/images/posture-patch/pcb-3d.png',
       alt: 'Interactive 3D model of the Posture Patch v2 PCB',
       caption: 'Posture Patch v2: a 24.6 × 35.6 mm, 6-layer board designed in KiCad. Drag to rotate.',
     },
@@ -199,8 +198,7 @@ export const PROJECT_PAGES = {
         id: 'gdt',
         title: 'Drawings & tolerances',
         paragraphs: [
-          'Three drawing sheets to ASME Y14.5-2018: the PCB fabrication drawing, the enclosure, and a tolerance stack-up between them, worked both worst-case and RSS.',
-          'The stack-up caught a real risk: at worst case the lid’s tongue can press into the board, so the next revision moves the tongue tolerance to one side, away from the PCB.',
+          'Two drawing sheets to ASME Y14.5-2018: the PCB fabrication drawing and the enclosure.',
         ],
         images: [
           {
@@ -215,12 +213,6 @@ export const PROJECT_PAGES = {
             caption: 'Sheet 2: enclosure',
             layout: 'full',
           },
-          {
-            src: '/images/posture-patch/gdt-sheet3.png',
-            alt: 'Tolerance stack-up table with worst-case and RSS results',
-            caption: 'Sheet 3: tolerance stack-ups',
-            layout: 'full',
-          },
         ],
         links: [
           {
@@ -230,37 +222,12 @@ export const PROJECT_PAGES = {
         ],
       },
       {
-        id: 'bom',
-        title: 'Bill of materials',
-        paragraphs: [
-          '18 line items, with 0603 passives throughout. The four ICs are single-source, so they are marked “no substitutes” for the assembler.',
-        ],
-        table: {
-          columns: ['Ref', 'Part', 'Manufacturer', 'Function'],
-          rows: [
-            ['U4', '453-00225R (BL54L10)', 'Ezurio', 'Bluetooth LE module'],
-            ['U1', 'MAX77654AENV+T', 'Analog Devices', 'PMIC + charger'],
-            ['U2', 'BMI270', 'Bosch Sensortec', '6-axis IMU'],
-            ['U3', 'DRV2605LDGSR', 'Texas Instruments', 'Haptic driver'],
-            ['J2', 'USB4105-GF-A', 'GCT', 'USB-C receptacle'],
-            ['D1', 'ESD401DPYR', 'Texas Instruments', 'ESD protection'],
-            ['L1', 'DFE201612E-1R5M', 'Murata', '1.5 µH inductor'],
-          ],
-        },
-        links: [
-          {
-            href: '/images/posture-patch/PosturePatch_BOM.csv',
-            label: 'Download full BOM (CSV)',
-          },
-        ],
-      },
-      {
         id: 'next-steps',
         title: 'Status & next steps',
         bullets: [
           'RC2 Gerbers, BOM and pick-and-place files are out for fabrication and assembly quotes.',
           'Bring-up plan: confirm the power rails, then the IMU and haptics over I²C, then port the v1 detection logic to the nRF54L10.',
-          'Open items: snap-fit force and wear testing, antenna performance inside the enclosure, and the tongue tolerance fix.',
+          'Open items: snap-fit force and wear testing, and antenna performance inside the enclosure.',
           'Longer term: graphene 2D tattoos as a thinner, flexible sensor that sits closer to the skin than a rigid IMU board.',
         ],
       },
