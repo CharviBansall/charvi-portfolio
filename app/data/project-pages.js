@@ -32,11 +32,22 @@ export const PROJECT_PAGES = {
       alt: 'Interactive 3D model of the Posture Patch v2 PCB',
       caption: 'Posture Patch v2: a 24.6 × 35.6 mm, 6-layer board designed in KiCad. Drag to rotate.',
     },
+    heroSummary:
+      'It sits on your upper back, tracks tilt with an IMU, and buzzes when you have been slouching long enough to matter. v1 ran on dev boards. v2 is a custom Bluetooth LE board in a snap-fit enclosure.',
+    stats: [
+      { value: '27 × 38 × 8', unit: 'mm', label: 'Enclosure size' },
+      { value: '6', unit: 'layers', label: 'Custom PCB, 0.8 mm thick' },
+      { value: '15° / 6 s', label: 'Slouch trigger' },
+      { value: 'BLE', label: 'nRF54L10 module' },
+    ],
     heroImage: '/images/posture-patch/pcb-3d.png',
     heroImageAlt: 'KiCad 3D render of the Posture Patch v2 PCB',
     sections: [
       {
         id: 'overview',
+        nav: 'Overview',
+        chapter: 'Story',
+        layout: 'split',
         title: 'Overview',
         paragraphs: [
           'Posture Patch is a small wearable that sits on your upper back, tracks tilt with an IMU, and buzzes when you have been slouching long enough to matter. No app or screen needed: feel a buzz, sit up, keep working.',
@@ -57,6 +68,8 @@ export const PROJECT_PAGES = {
       },
       {
         id: 'problem',
+        nav: 'Why I built it',
+        chapter: 'Story',
         title: 'Why I built it',
         paragraphs: [
           'After hours at a laptop, I noticed my shoulders creeping forward and my lower back rounding, but I only caught it when I already felt sore.',
@@ -65,6 +78,9 @@ export const PROJECT_PAGES = {
       },
       {
         id: 'v1',
+        nav: 'Prototype',
+        chapter: 'Version 1',
+        layout: 'split',
         title: 'Prototype (v1)',
         paragraphs: [
           'The first version answered one question: can a single IMU on the back tell slouching apart from normal movement?',
@@ -91,6 +107,8 @@ export const PROJECT_PAGES = {
       },
       {
         id: 'firmware',
+        nav: 'Firmware',
+        chapter: 'Version 1',
         title: 'v1 firmware',
         paragraphs: [
           'Gyro bias calibration on boot, complementary filtering, and motion gating so fidgeting doesn’t false-trigger the motor.',
@@ -104,7 +122,9 @@ export const PROJECT_PAGES = {
       },
       {
         id: 'architecture',
-        title: 'Custom PCB (v2): architecture',
+        nav: 'Architecture',
+        chapter: 'Electronics',
+        title: 'Custom PCB (v2) architecture',
         paragraphs: [
           'v2 replaces the stack of dev boards with one board built around a Bluetooth LE module, so posture data can eventually reach a phone and the device charges over USB-C like any other gadget.',
         ],
@@ -125,6 +145,8 @@ export const PROJECT_PAGES = {
       },
       {
         id: 'schematic',
+        nav: 'Schematic',
+        chapter: 'Electronics',
         title: 'Schematic',
         paragraphs: [
           'One sheet in KiCad: power path and charger on the left, the BLE module on the right, with the IMU, haptic driver, USB-C and test pads between them. All three peripherals share one I²C bus to the module.',
@@ -146,6 +168,8 @@ export const PROJECT_PAGES = {
       },
       {
         id: 'pcb',
+        nav: 'PCB layout',
+        chapter: 'Electronics',
         title: 'PCB layout',
         paragraphs: [
           'Six layers in 0.8 mm: parts and short signals on top, solid ground on In1 and In4, signals on In2, power on In3, and the USB-C receptacle and LRA pads on the bottom. The board has a notch for the battery leads and a copper keep-out under the module’s antenna end.',
@@ -168,6 +192,8 @@ export const PROJECT_PAGES = {
       },
       {
         id: 'enclosure',
+        nav: 'Enclosure',
+        chapter: 'Mechanical',
         title: 'Enclosure',
         paragraphs: [
           'The enclosure is a parametric CadQuery model built around the board: 27 × 38 × 8 mm, stacked bottom-up as floor, battery, PCB, module, and roof, with a reusable silicone adhesive pad on the skin side.',
@@ -192,6 +218,8 @@ export const PROJECT_PAGES = {
       },
       {
         id: 'gdt',
+        nav: 'Drawings',
+        chapter: 'Mechanical',
         title: 'Drawings & tolerances',
         paragraphs: [
           'Two drawing sheets to ASME Y14.5-2018: the PCB fabrication drawing and the enclosure.',
@@ -219,6 +247,8 @@ export const PROJECT_PAGES = {
       },
       {
         id: 'next-steps',
+        nav: 'Next steps',
+        chapter: "What's next",
         title: 'Status & next steps',
         bullets: [
           'RC2 Gerbers, BOM and pick-and-place files are out for fabrication and assembly quotes.',
