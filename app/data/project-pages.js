@@ -6,11 +6,13 @@ import { POSTURE_PATCH_FIRMWARE } from './posture-patch-firmware'
 
 /** @typedef {{ src: string, alt: string, caption?: string, layout?: 'full' | 'half' }} ProjectPageImage */
 
-/** @typedef {{ filename?: string, language?: string, content: string }} ProjectPageCode */
+/** @typedef {{ filename?: string, language?: string, content: string, collapsed?: boolean }} ProjectPageCode */
 
 /** @typedef {{ href: string, label: string }} ProjectPageLink */
 
-/** @typedef {{ id?: string, title: string, paragraphs: string[], images?: ProjectPageImage[], code?: ProjectPageCode, links?: ProjectPageLink[] }} ProjectPageSection */
+/** @typedef {{ columns: string[], rows: string[][] }} ProjectPageTable */
+
+/** @typedef {{ id?: string, title: string, paragraphs?: string[], bullets?: string[], table?: ProjectPageTable, images?: ProjectPageImage[], code?: ProjectPageCode, links?: ProjectPageLink[] }} ProjectPageSection */
 
 /**
  * @typedef {Object} ProjectPage
@@ -24,102 +26,230 @@ import { POSTURE_PATCH_FIRMWARE } from './posture-patch-firmware'
 /** @type {Record<string, ProjectPage>} */
 export const PROJECT_PAGES = {
   'posture-patch': {
-    heroImage: '/images/posture-patch/workshop.png',
-    heroImageAlt: 'Building the Posture Patch prototype at the makerspace',
+    heroImage: '/images/posture-patch/pcb-3d.png',
+    heroImageAlt: 'KiCad 3D render of the Posture Patch v2 PCB',
+    heroImageCaption: 'Posture Patch v2: a 24.6 × 35.6 mm, 6-layer board designed in KiCad',
     sections: [
       {
         id: 'overview',
         title: 'Overview',
         paragraphs: [
-          'Posture Patch uses an MPU6050 to track upper-body tilt and triggers a vibration motor when you slouch for more than 2 seconds — built for long study and desk sessions.',
-          'The goal is quiet, real-time correction without apps or screens: feel a buzz, sit up, keep working.',
+          'Posture Patch is a small wearable that sits on your upper back, tracks tilt with an IMU, and buzzes when you have been slouching long enough to matter. No app or screen needed: feel a buzz, sit up, keep working.',
+          'Version 1 proved the idea on dev boards. Version 2 is a custom Bluetooth LE board and a snap-fit enclosure small enough to wear under a shirt.',
         ],
+        table: {
+          columns: ['Spec', 'v2 (custom PCB)'],
+          rows: [
+            ['Enclosure', '27.0 × 38.0 × 8.0 mm'],
+            ['PCB', '24.6 × 35.6 mm, 0.8 mm thick, 6 layers'],
+            ['Processor / radio', 'Ezurio BL54L10 module (nRF54L10, Bluetooth LE)'],
+            ['Sensing', 'Bosch BMI270 6-axis IMU'],
+            ['Feedback', 'TI DRV2605L haptic driver + 8 mm LRA'],
+            ['Power', 'MAX77654 PMIC, LiPo cell, USB-C charging'],
+            ['Tools', 'KiCad, CadQuery, C++ / Arduino'],
+          ],
+        },
       },
       {
         id: 'problem',
         title: 'Why I built it',
         paragraphs: [
-          'After hours at a laptop, I noticed my shoulders creeping forward and my lower back rounding — but I only caught it when I already felt sore.',
+          'After hours at a laptop, I noticed my shoulders creeping forward and my lower back rounding, but I only caught it when I already felt sore.',
           'I wanted something lightweight that could detect the pattern early and nudge me before pain set in.',
+        ],
+      },
+      {
+        id: 'v1',
+        title: 'Prototype (v1)',
+        paragraphs: [
+          'The first version answered one question: can a single IMU on the back tell slouching apart from normal movement?',
+        ],
+        bullets: [
+          'Built on an ESP32-S2 and an MPU6050, with C++ firmware reading the IMU over I²C and estimating back tilt with a complementary filter.',
+          'Tuned time-gated slouch detection (15° threshold, 6 s hold) to cut false alerts during normal movement.',
+          'Calibrates to your own upright baseline at startup; a button re-zeroes it anytime.',
         ],
         images: [
           {
             src: '/images/posture-patch/components.png',
             alt: 'MPU6050, microcontroller, and vibration motor',
-            caption: 'Core parts — MPU6050, board, and coin vibration motor',
+            caption: 'Core parts: IMU, microcontroller, and coin vibration motor',
             layout: 'full',
           },
-        ],
-      },
-      {
-        id: 'approach',
-        title: 'How it works',
-        paragraphs: [
-          'An MPU6050 fuses accelerometer and gyro data with a complementary filter, compared against a personal baseline you set at startup.',
-          'If tilt exceeds 5° while you’re settled (not moving much), a timer starts — hold bad posture for 2 seconds and the motor vibrates. Press the button anytime to recalibrate your baseline.',
-        ],
-        images: [
           {
             src: '/images/posture-patch/breadboard.png',
             alt: 'Breadboard prototype with MPU6050 and vibration motor wired to microcontroller',
-            caption: 'Early breadboard bring-up — MPU6050, motor, and microcontroller',
-            layout: 'full',
-          },
-        ],
-      },
-      {
-        id: 'schematic',
-        title: 'Custom PCB schematic',
-        paragraphs: [
-          'The next revision moves off the breadboard onto a custom board designed in KiCad: an Ezurio BL54L10 (nRF54L10) Bluetooth LE module, a Bosch BMI270 IMU, a MAX77654 PMIC that charges a 150 mAh LiPo over USB-C, and a DRV2605L haptic driver for the vibration motor.',
-        ],
-        images: [
-          {
-            src: '/images/posture-patch/schematic.png',
-            alt: 'KiCad schematic of the Posture Patch PCB with BL54L10 module, BMI270 IMU, MAX77654 PMIC, USB-C, and DRV2605L haptic driver',
-            caption: 'Full schematic — BLE module, IMU, power management, USB-C charging, and haptics',
-            layout: 'full',
-          },
-        ],
-        links: [
-          {
-            href: '/images/posture-patch/PosturePatch_schematic.pdf',
-            label: 'Open full schematic (PDF)',
-          },
-        ],
-      },
-      {
-        id: 'pcb',
-        title: 'Board layout',
-        paragraphs: [
-          'Laid out in KiCad around the BLE module, with the USB-C port and charging circuitry on one side, the haptic driver beside the module, and a five-pin SWD header (DIO, CLK, RST, 1V8, GND) along the bottom edge for programming.',
-        ],
-        images: [
-          {
-            src: '/images/posture-patch/pcb-3d.png',
-            alt: '3D render of the Posture Patch PCB in KiCad showing the BL54L10 module, USB-C footprint, passives, and SWD test pads',
-            caption: 'KiCad 3D view of the board',
+            caption: 'Breadboard bring-up',
             layout: 'full',
           },
         ],
       },
       {
         id: 'firmware',
-        title: 'Firmware',
+        title: 'v1 firmware',
         paragraphs: [
-          'Arduino sketch using the Adafruit MPU6050 library — gyro bias calibration on boot, complementary filtering, and motion gating so fidgeting doesn’t false-trigger the motor.',
+          'Gyro bias calibration on boot, complementary filtering, and motion gating so fidgeting doesn’t false-trigger the motor.',
         ],
         code: {
           filename: 'posture_patch.ino',
           language: 'cpp',
           content: POSTURE_PATCH_FIRMWARE,
+          collapsed: true,
         },
       },
       {
-        id: 'next-steps',
-        title: 'Next steps',
+        id: 'architecture',
+        title: 'Custom PCB (v2): architecture',
         paragraphs: [
-          'Exploring graphene 2D tattoos for sensing posture — thinner, flexible sensors that could sit closer to the skin than a rigid IMU board.',
+          'v2 replaces the stack of dev boards with one board built around a Bluetooth LE module, so posture data can eventually reach a phone and the device charges over USB-C like any other gadget.',
+        ],
+        bullets: [
+          'Designed a compact board in KiCad around the Ezurio BL54L10 Bluetooth LE module (nRF54L10), replacing the separate dev boards from the first prototype.',
+          'Integrated a Bosch BMI270 6-axis IMU for posture sensing and a TI DRV2605L haptic driver for LRA vibration feedback.',
+          'Built the power system on a MAX77654 PMIC for battery charging and regulated rails (1.8 V logic, 3.0 V haptics), with USB-C charging and ESD protection.',
+          'Added SWD test pads for programming and debugging.',
+        ],
+        images: [
+          {
+            src: '/images/posture-patch/block-diagram.png',
+            alt: 'System block diagram: USB-C to ESD to MAX77654 PMIC with LiPo battery; PMIC on I²C to BL54L10 module; BL54L10 on I²C to BMI270 IMU and DRV2605L haptic driver driving an LRA; SWD pads to the module',
+            caption: 'System block diagram',
+            layout: 'full',
+          },
+        ],
+      },
+      {
+        id: 'schematic',
+        title: 'Schematic',
+        paragraphs: [
+          'One sheet in KiCad: power path and charger on the left, the BLE module on the right, with the IMU, haptic driver, USB-C and test pads between them. All three peripherals share one I²C bus to the module.',
+        ],
+        images: [
+          {
+            src: '/images/posture-patch/schematic.png',
+            alt: 'KiCad schematic of the Posture Patch PCB with BL54L10 module, BMI270 IMU, MAX77654 PMIC, USB-C, and DRV2605L haptic driver',
+            caption: 'Full schematic',
+            layout: 'full',
+          },
+        ],
+        links: [
+          {
+            href: '/images/posture-patch/PosturePatch_schematic.pdf',
+            label: 'Open schematic (PDF)',
+          },
+        ],
+      },
+      {
+        id: 'pcb',
+        title: 'PCB layout',
+        paragraphs: [
+          'Six layers in 0.8 mm: parts and short signals on top, solid ground on In1 and In4, signals on In2, power on In3, and the USB-C receptacle and LRA pads on the bottom. The board has a notch for the battery leads and a copper keep-out under the module’s antenna end.',
+          'The MAX77654 is a 0.4 mm-pitch wafer-level package, so its inner bumps fan out through filled via-in-pad, with the buck-boost loop kept tight around the inductor and its capacitors.',
+        ],
+        images: [
+          {
+            src: '/images/posture-patch/pcb-top-bottom.png',
+            alt: 'Top and bottom renders of the Posture Patch PCB',
+            caption: 'Top and bottom of the RC2 board',
+            layout: 'full',
+          },
+          {
+            src: '/images/posture-patch/pcb-layers.png',
+            alt: 'All six copper layers of the Posture Patch PCB side by side',
+            caption: 'Copper layers, top to bottom',
+            layout: 'full',
+          },
+        ],
+      },
+      {
+        id: 'enclosure',
+        title: 'Enclosure',
+        paragraphs: [
+          'The enclosure is a parametric CadQuery model built around the board: 27 × 38 × 8 mm, stacked bottom-up as floor, battery, PCB, module, and roof, with a reusable silicone adhesive pad on the skin side.',
+          'The lid snaps on with four beads that interfere by 0.15 mm and a tongue that seats over the board, printed in PETG with no supports.',
+        ],
+        images: [
+          {
+            src: '/images/posture-patch/enclosure-drawing.png',
+            alt: 'Mechanical drawing of the Posture Patch enclosure with views, section, exploded view, and key components',
+            caption: 'Enclosure drawing with section and exploded view',
+            layout: 'full',
+          },
+          {
+            src: '/images/posture-patch/snapfit-sections.png',
+            alt: 'Cross-sections of the snap-fit beads and tongue',
+            caption: 'Snap-fit cross-sections (mm)',
+            layout: 'full',
+          },
+        ],
+      },
+      {
+        id: 'gdt',
+        title: 'Drawings & tolerances',
+        paragraphs: [
+          'Three drawing sheets to ASME Y14.5-2018: the PCB fabrication drawing, the enclosure, and a tolerance stack-up between them, worked both worst-case and RSS.',
+          'The stack-up caught a real risk: at worst case the lid’s tongue can press into the board, so the next revision moves the tongue tolerance to one side, away from the PCB.',
+        ],
+        images: [
+          {
+            src: '/images/posture-patch/gdt-sheet1.png',
+            alt: 'PCB fabrication drawing with datums A, B, C and feature control frames',
+            caption: 'Sheet 1: PCB fabrication drawing',
+            layout: 'full',
+          },
+          {
+            src: '/images/posture-patch/gdt-sheet2.png',
+            alt: 'Enclosure drawing with profile and position tolerances and snap-fit section',
+            caption: 'Sheet 2: enclosure',
+            layout: 'full',
+          },
+          {
+            src: '/images/posture-patch/gdt-sheet3.png',
+            alt: 'Tolerance stack-up table with worst-case and RSS results',
+            caption: 'Sheet 3: tolerance stack-ups',
+            layout: 'full',
+          },
+        ],
+        links: [
+          {
+            href: '/images/posture-patch/PosturePatch_GDT_drawings.pdf',
+            label: 'Open drawings (PDF)',
+          },
+        ],
+      },
+      {
+        id: 'bom',
+        title: 'Bill of materials',
+        paragraphs: [
+          '18 line items, with 0603 passives throughout. The four ICs are single-source, so they are marked “no substitutes” for the assembler.',
+        ],
+        table: {
+          columns: ['Ref', 'Part', 'Manufacturer', 'Function'],
+          rows: [
+            ['U4', '453-00225R (BL54L10)', 'Ezurio', 'Bluetooth LE module'],
+            ['U1', 'MAX77654AENV+T', 'Analog Devices', 'PMIC + charger'],
+            ['U2', 'BMI270', 'Bosch Sensortec', '6-axis IMU'],
+            ['U3', 'DRV2605LDGSR', 'Texas Instruments', 'Haptic driver'],
+            ['J2', 'USB4105-GF-A', 'GCT', 'USB-C receptacle'],
+            ['D1', 'ESD401DPYR', 'Texas Instruments', 'ESD protection'],
+            ['L1', 'DFE201612E-1R5M', 'Murata', '1.5 µH inductor'],
+          ],
+        },
+        links: [
+          {
+            href: '/images/posture-patch/PosturePatch_BOM.csv',
+            label: 'Download full BOM (CSV)',
+          },
+        ],
+      },
+      {
+        id: 'next-steps',
+        title: 'Status & next steps',
+        bullets: [
+          'RC2 Gerbers, BOM and pick-and-place files are out for fabrication and assembly quotes.',
+          'Bring-up plan: confirm the power rails, then the IMU and haptics over I²C, then port the v1 detection logic to the nRF54L10.',
+          'Open items: snap-fit force and wear testing, antenna performance inside the enclosure, and the tongue tolerance fix.',
+          'Longer term: graphene 2D tattoos as a thinner, flexible sensor that sits closer to the skin than a rigid IMU board.',
         ],
       },
     ],

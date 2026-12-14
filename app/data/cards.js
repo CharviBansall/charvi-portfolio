@@ -91,9 +91,10 @@ export const PROJECTS = {
     bg: 'bg-[#fff8f0]',
     textColor: 'text-neutral-900',
     caseStudyId: 'posture-patch',
+    discipline: 'Electrical & mechanical engineering',
     description:
-      'A wearable that detects slouching and triggers a vibration motor after 2 seconds — calibrated to your personal baseline, reset anytime with a button.',
-    tech: ['Arduino', 'IMU', 'Vibration Motor', 'CAD'],
+      'A wearable that detects slouching with an IMU and buzzes you to sit up. v1 on dev boards, v2 on a custom 6-layer Bluetooth LE PCB in a snap-fit enclosure.',
+    tech: ['KiCad', '6-layer PCB', 'nRF54L10 / BLE', 'BMI270 IMU', 'MAX77654 PMIC', 'CadQuery', 'GD&T', 'C++'],
   },
   'dozy': {
     id: 'dozy',

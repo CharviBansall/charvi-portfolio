@@ -80,6 +80,27 @@ function ImageGrid({ images }) {
 function CodeBlock({ code }) {
   if (!code?.content) return null
 
+  const body = (
+    <pre className="overflow-x-auto p-4 sm:p-5">
+      <code className="font-mono text-[11px] leading-relaxed text-neutral-100 sm:text-xs">
+        {code.content}
+      </code>
+    </pre>
+  )
+
+  if (code.collapsed) {
+    return (
+      <details className="group mt-6 overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-900">
+        <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-xs font-medium text-neutral-300 hover:text-white">
+          <span>{code.filename ?? 'Code'}</span>
+          <span className="text-neutral-500 group-open:hidden">Show code ↓</span>
+          <span className="hidden text-neutral-500 group-open:inline">Hide code ↑</span>
+        </summary>
+        <div className="border-t border-neutral-700">{body}</div>
+      </details>
+    )
+  }
+
   return (
     <div className="mt-6 overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-900">
       {code.filename ? (
@@ -87,11 +108,53 @@ function CodeBlock({ code }) {
           {code.filename}
         </div>
       ) : null}
-      <pre className="overflow-x-auto p-4 sm:p-5">
-        <code className="font-mono text-[11px] leading-relaxed text-neutral-100 sm:text-xs">
-          {code.content}
-        </code>
-      </pre>
+      {body}
+    </div>
+  )
+}
+
+function BulletList({ bullets }) {
+  if (!bullets?.length) return null
+
+  return (
+    <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-neutral-700 marker:text-orange-400 sm:text-lg">
+      {bullets.map((bullet, i) => (
+        <li key={i}>{bullet}</li>
+      ))}
+    </ul>
+  )
+}
+
+function DataTable({ table }) {
+  if (!table?.rows?.length) return null
+
+  return (
+    <div className="mt-6 overflow-x-auto rounded-2xl border border-neutral-200 bg-white">
+      <table className="w-full text-left text-sm">
+        <thead className="bg-neutral-50 text-xs uppercase tracking-wider text-neutral-500">
+          <tr>
+            {table.columns.map((column) => (
+              <th key={column} className="px-4 py-3 font-medium">
+                {column}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-neutral-100 text-neutral-700">
+          {table.rows.map((row, i) => (
+            <tr key={i}>
+              {row.map((cell, j) => (
+                <td
+                  key={j}
+                  className={`px-4 py-2.5 align-top ${j === 0 ? 'font-medium text-neutral-900' : ''}`}
+                >
+                  {cell}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   )
 }
@@ -184,12 +247,14 @@ export default function ProjectCaseStudy({ project, page }) {
                 {section.title}
               </h2>
               <div className="mt-4 space-y-4">
-                {section.paragraphs.map((paragraph, i) => (
+                {(section.paragraphs ?? []).map((paragraph, i) => (
                   <p key={i} className="text-base leading-relaxed text-neutral-700 sm:text-lg">
                     {paragraph}
                   </p>
                 ))}
               </div>
+              <BulletList bullets={section.bullets} />
+              <DataTable table={section.table} />
               <ImageGrid images={section.images} />
               <SectionLinks links={section.links} />
               <CodeBlock code={section.code} />
