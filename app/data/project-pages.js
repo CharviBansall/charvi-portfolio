@@ -12,13 +12,14 @@ import { POSTURE_PATCH_FIRMWARE } from './posture-patch-firmware'
 
 /** @typedef {{ columns: string[], rows: string[][] }} ProjectPageTable */
 
-/** @typedef {{ id?: string, title: string, paragraphs?: string[], bullets?: string[], table?: ProjectPageTable, images?: ProjectPageImage[], code?: ProjectPageCode, links?: ProjectPageLink[] }} ProjectPageSection */
+/** @typedef {{ id?: string, title: string, paragraphs?: string[], bullets?: string[], table?: ProjectPageTable, images?: ProjectPageImage[], model?: { src: string, poster: string, alt?: string, caption?: string, orbit?: string }, code?: ProjectPageCode, links?: ProjectPageLink[] }} ProjectPageSection */
 
 /**
  * @typedef {Object} ProjectPage
  * @property {string} [heroImage] - Full-width image at top of modal
  * @property {string} [heroImageAlt]
  * @property {string} [heroImageCaption]
+ * @property {{ src: string, poster: string, alt?: string, caption?: string }} [heroModel] - Rotatable GLB shown instead of heroImage
  * @property {ProjectPageSection[]} sections
  * @property {ProjectPageImage[]} [gallery] - Optional image grid at the end
  */
@@ -26,9 +27,14 @@ import { POSTURE_PATCH_FIRMWARE } from './posture-patch-firmware'
 /** @type {Record<string, ProjectPage>} */
 export const PROJECT_PAGES = {
   'posture-patch': {
+    heroModel: {
+      src: '/models/posture-patch-pcb.glb',
+      poster: '/images/posture-patch/pcb-3d.png',
+      alt: 'Interactive 3D model of the Posture Patch v2 PCB',
+      caption: 'Posture Patch v2: a 24.6 × 35.6 mm, 6-layer board designed in KiCad. Drag to rotate.',
+    },
     heroImage: '/images/posture-patch/pcb-3d.png',
     heroImageAlt: 'KiCad 3D render of the Posture Patch v2 PCB',
-    heroImageCaption: 'Posture Patch v2: a 24.6 × 35.6 mm, 6-layer board designed in KiCad',
     sections: [
       {
         id: 'overview',
@@ -168,6 +174,12 @@ export const PROJECT_PAGES = {
           'The enclosure is a parametric CadQuery model built around the board: 27 × 38 × 8 mm, stacked bottom-up as floor, battery, PCB, module, and roof, with a reusable silicone adhesive pad on the skin side.',
           'The lid snaps on with four beads that interfere by 0.15 mm and a tongue that seats over the board, printed in PETG with no supports.',
         ],
+        model: {
+          src: '/models/posture-patch-enclosure.glb',
+          alt: 'Interactive 3D model of the Rev B3b snap-fit enclosure, lid lifted above the shell',
+          caption: 'Rev B3b snap-fit enclosure, lid lifted. Drag to rotate.',
+          orbit: '35deg 62deg auto',
+        },
         images: [
           {
             src: '/images/posture-patch/enclosure-drawing.png',

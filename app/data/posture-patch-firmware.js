@@ -20,8 +20,8 @@ unsigned long lastTime = 0;
 unsigned long lastPress = 0;
 const int debounceTime = 300;
 
-const float threshold = 5.0;
-const unsigned long holdTime = 2000;
+const float threshold = 15.0;  // degrees from baseline
+const unsigned long holdTime = 6000;  // ms of sustained slouch before alert
 
 unsigned long slouchStart = 0;
 bool slouching = false;

@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import ModelViewer from './ModelViewer'
 
 const STATUS_STYLES = {
   emerald: 'bg-emerald-500/15 text-emerald-700',
@@ -215,7 +216,14 @@ export default function ProjectCaseStudy({ project, page }) {
         </h1>
         <p className="mt-3 text-lg leading-relaxed text-neutral-600">{project.tagline}</p>
 
-        {page.heroImage ? (
+        {page.heroModel ? (
+          <ModelViewer
+            src={page.heroModel.src}
+            poster={page.heroModel.poster}
+            alt={page.heroModel.alt ?? project.title}
+            caption={page.heroModel.caption}
+          />
+        ) : page.heroImage ? (
           <figure className="mt-10">
             <div className="overflow-hidden rounded-3xl bg-neutral-100">
               <Image
@@ -254,6 +262,16 @@ export default function ProjectCaseStudy({ project, page }) {
                 ))}
               </div>
               <BulletList bullets={section.bullets} />
+              {section.model ? (
+                <ModelViewer
+                  src={section.model.src}
+                  poster={section.model.poster}
+                  alt={section.model.alt}
+                  caption={section.model.caption}
+                  orbit={section.model.orbit}
+                  className="mt-6"
+                />
+              ) : null}
               <DataTable table={section.table} />
               <ImageGrid images={section.images} />
               <SectionLinks links={section.links} />
