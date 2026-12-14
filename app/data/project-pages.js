@@ -89,6 +89,21 @@ export const PROJECT_PAGES = {
         ],
       },
       {
+        id: 'pcb',
+        title: 'Board layout',
+        paragraphs: [
+          'Laid out in KiCad around the BLE module, with the USB-C port and charging circuitry on one side, the haptic driver beside the module, and a five-pin SWD header (DIO, CLK, RST, 1V8, GND) along the bottom edge for programming.',
+        ],
+        images: [
+          {
+            src: '/images/posture-patch/pcb-3d.png',
+            alt: '3D render of the Posture Patch PCB in KiCad showing the BL54L10 module, USB-C footprint, passives, and SWD test pads',
+            caption: 'KiCad 3D view of the board',
+            layout: 'full',
+          },
+        ],
+      },
+      {
         id: 'firmware',
         title: 'Firmware',
         paragraphs: [
